@@ -2,7 +2,7 @@ This fork aims to add performance testing features to an existing Unit Testing l
 
 # Basics
 
-```chsarp
+```csharp
 var performanceContext = new PerformanceContext();
 var mockIngredient = new Mock<IIngredient>(performanceContext, MockBehaviour.Default);
 mockIngredient.Setup(x => x.GetPrice()).With(new TimeSpan(1000)).Returns(10);
