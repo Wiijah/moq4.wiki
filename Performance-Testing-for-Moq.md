@@ -4,12 +4,12 @@ This fork aims to add performance testing features to an existing Unit Testing l
 
 ```var performanceContext = new PerformanceContext();
 var mockIngredient = new Mock<IIngredient>(performanceContext, MockBehaviour.Default);
-mockIngredient.Setup(x => x.GetPrice()).With(1000).Returns(10);
+mockIngredient.Setup(x => x.GetPrice()).With(new TimeSpan(1000)).Returns(10);
 var kitchen = new Kitchen(mockIngredient.Object);
 
 performanceContext.Run(() => kitchen.Refill());
 
-Assert(performanceContext.TimeTaken < 2000);
+Assert(performanceContext.TimeTaken.Ticks < 2000);
 ```
 
 This is the quickest way to use the library as of now. All time measurements are assumed to be milliseconds. We plan to extend the library to work with TimeSpans.
@@ -25,7 +25,7 @@ var kitchen = new Kitchen(mockIngredient.Object);
 
 performanceContext.Run(() => kitchen.Refill());
 
-Assert(performanceContext.TimeTaken < 2000);
+Assert(performanceContext.TimeTaken.Ticks < 2000);
 ```
 
 The With verb can also take an implementation of IPeformanceModel. We provide a list of basic implementations already:
