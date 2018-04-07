@@ -2,7 +2,8 @@ This fork aims to add performance testing features to an existing Unit Testing l
 
 # Basics
 
-```var performanceContext = new PerformanceContext();
+```chsarp
+var performanceContext = new PerformanceContext();
 var mockIngredient = new Mock<IIngredient>(performanceContext, MockBehaviour.Default);
 mockIngredient.Setup(x => x.GetPrice()).With(new TimeSpan(1000)).Returns(10);
 var kitchen = new Kitchen(mockIngredient.Object);
@@ -18,7 +19,8 @@ The main addition is that of a PerformanceContext class, which serves as a wrapp
 
 # Performance Models
 
-```var performanceContext = new PerformanceContext();
+```csharp
+var performanceContext = new PerformanceContext();
 var mockIngredient = new Mock<IIngredient>(performanceContext, MockBehaviour.Default);
 mockIngredient.Setup(x => x.GetPrice()).With(new GaussianDistributionPerformanceModel(1000, 50)).Returns(10);
 var kitchen = new Kitchen(mockIngredient.Object);
